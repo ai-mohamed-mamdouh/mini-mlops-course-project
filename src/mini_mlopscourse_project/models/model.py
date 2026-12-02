@@ -1,12 +1,13 @@
+from onnxruntime import InferenceSession
+
 from mini_mlopscourse_project.core.exceptions import PredictionError
-from mini_mlopscourse_project.models.protocol import Model
 from mini_mlopscourse_project.schemas.input_schema import InputSchema
 
 
-class IrisModel(Model):
+class IrisModel:
     """Wrapper around the trained Iris ONNX model for inference."""
 
-    def __init__(self, session):
+    def __init__(self, session: InferenceSession):
         """Store the ONNX inference session used by the model."""
         self.session = session
 

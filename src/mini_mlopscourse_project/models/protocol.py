@@ -1,5 +1,5 @@
 from abc import abstractmethod
-from typing import Protocol
+from typing import Any, Protocol
 
 from pydantic import BaseModel
 
@@ -8,7 +8,7 @@ class Model(Protocol):
     """Abstract interface for all model implementations in the project."""
 
     @abstractmethod
-    def predict(self, input_data: BaseModel) -> BaseModel:
+    def predict(self, input_data: BaseModel) -> Any:
         """Run inference for a given input payload and return a model output."""
 
 
