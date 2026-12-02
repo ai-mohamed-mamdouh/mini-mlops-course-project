@@ -1,8 +1,9 @@
-import onnxruntime as ort
 from pathlib import Path
-from mini_mlopscourse_project.core.logging import get_logger 
+
+import onnxruntime as ort
+
+from mini_mlopscourse_project.core.exceptions import ModelLoadError
 from mini_mlopscourse_project.core.logging import get_logger
-from mini_mlopscourse_project.core.exceptions import ( ModelLoadError )
 
 
 def loader(path: Path):

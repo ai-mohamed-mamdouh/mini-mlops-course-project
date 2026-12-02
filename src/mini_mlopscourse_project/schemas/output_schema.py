@@ -1,4 +1,3 @@
-from typing import List
 
 from pydantic import BaseModel
 
@@ -6,5 +5,5 @@ from pydantic import BaseModel
 class OutputSchema(BaseModel):
     """Schema describing predicted classes and class probabilities."""
 
-    preds: List[int]
-    proba: List[List[float]]
+    preds: list[int]
+    proba: list[list[float]]

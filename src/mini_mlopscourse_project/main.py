@@ -1,18 +1,20 @@
-import asyncio
-from fastapi import FastAPI
+import os
 from contextlib import asynccontextmanager
-from mini_mlopscourse_project.api.iris.routes import iris_router
-from mini_mlopscourse_project.core.logging import setup_logging
-from mini_mlopscourse_project.models.factory import ModelFactory
-from mini_mlopscourse_project.core.exceptions import PredictionError
-from mini_mlopscourse_project.api.batch_manager import BatchManager
-from mini_mlopscourse_project.services.iris.inference_service import IrisPipeline
+
+from fastapi import FastAPI
+
 from mini_mlopscourse_project.api.exception_handlers import prediction_error_handler
-from mini_mlopscourse_project.processors.iris.preprocessor import PreprocessingStep
-from mini_mlopscourse_project.processors.iris.postprocessor import PostprocessingStep
-from mini_mlopscourse_project.processors.iris.prediction import ModelPredictionStep
+from mini_mlopscourse_project.api.routes import iris_router
+from mini_mlopscourse_project.core.exceptions import PredictionError
+from mini_mlopscourse_project.core.logging import setup_logging
 from mini_mlopscourse_project.memory.cache.redis_client import RedisClient
 from mini_mlopscourse_project.memory.cache.redis_service import RedisService
+from mini_mlopscourse_project.models.factory import ModelFactory
+from mini_mlopscourse_project.processors.postprocessor import PostprocessingStep
+from mini_mlopscourse_project.processors.prediction import ModelPredictionStep
+from mini_mlopscourse_project.processors.preprocessor import PreprocessingStep
+from mini_mlopscourse_project.services.inference_service import IrisPipeline
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -27,22 +29,17 @@ async def lifespan(app: FastAPI):
         ]
         )
 
-    batch_manager = BatchManager(iris_service=iris_service)
-    redis_service = RedisService( RedisClient( host='127.0.0.1', port=6379 ) )
+    redis_service = RedisService( RedisClient( host=os.getenv("REDIS_HOST", "redis"), port=int( os.getenv("REDIS_PORT", 6379) )) )
 
-    app.state.batch_manager = batch_manager
     app.state.redis_service = redis_service
+    app.state.iris_service = iris_service
 
-    asyncio.create_task(
-        batch_manager.process_batch()
-    )
 
     yield
 
     # Cleanup if needed
     model = None
     iris_service = None
-    app.state.batch_manager = None
     app.state.redis_service = None
     
 

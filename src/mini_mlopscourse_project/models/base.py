@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+
 from pydantic import BaseModel
 
 
@@ -8,4 +9,3 @@ class BaseModel(ABC):
     @abstractmethod
     def predict(self, input_data: BaseModel) -> BaseModel:
         """Run inference for a given input payload and return a model output."""
-        pass

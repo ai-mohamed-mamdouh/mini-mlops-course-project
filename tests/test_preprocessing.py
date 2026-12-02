@@ -1,5 +1,6 @@
-from mini_mlopscourse_project.schemas.iris.input_schema import InputSchema
 from mini_mlopscourse_project.processors.iris.iris_processor import IrisProcessor
+
+from mini_mlopscourse_project.schemas.input_schema import InputSchema
 
 
 def test_iris_preprocessing():

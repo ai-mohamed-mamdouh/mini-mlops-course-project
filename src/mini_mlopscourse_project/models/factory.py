@@ -1,6 +1,6 @@
-from mini_mlopscourse_project.models.iris.loader import loader
-from mini_mlopscourse_project.models.iris.model import IrisModel
 from mini_mlopscourse_project.config.settings import settings
+from mini_mlopscourse_project.models.loader import loader
+from mini_mlopscourse_project.models.model import IrisModel
 
 
 class ModelFactory:

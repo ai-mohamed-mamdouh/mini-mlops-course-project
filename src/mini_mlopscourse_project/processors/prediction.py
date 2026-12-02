@@ -1,7 +1,9 @@
-from mini_mlopscourse_project.models.iris.model import IrisModel
-from mini_mlopscourse_project.processors.base import PipelineStep
-from mini_mlopscourse_project.schemas.iris.input_schema import InputSchema
 import numpy as np
+
+from mini_mlopscourse_project.models.model import IrisModel
+from mini_mlopscourse_project.processors.base import PipelineStep
+from mini_mlopscourse_project.schemas.input_schema import InputSchema
+
 
 class ModelPredictionStep(PipelineStep) :
 

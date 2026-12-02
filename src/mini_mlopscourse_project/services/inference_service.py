@@ -1,5 +1,6 @@
-from mini_mlopscourse_project.schemas.iris.input_schema import InputSchema
-from mini_mlopscourse_project.schemas.iris.output_schema import OutputSchema
+from mini_mlopscourse_project.schemas.input_schema import InputSchema
+from mini_mlopscourse_project.schemas.output_schema import OutputSchema
+
 
 class IrisPipeline : 
     def __init__(self, steps : list) :

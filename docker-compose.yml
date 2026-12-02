@@ -3,7 +3,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-
     container_name: iris-ml-api
 
     ports:
@@ -12,4 +11,47 @@ services:
     volumes:
       - ./artifacts:/app/artifacts
 
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
     restart: unless-stopped
+
+    networks:
+      - iris-network
+
+
+  redis:
+    image: redis:7-alpine
+    container_name: iris-redis
+
+    ports:
+      - "6379:6379"
+
+    volumes:
+      - redis-data:/data
+
+    command: redis-server --appendonly yes
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+    restart: unless-stopped
+
+    networks:
+      - iris-network
+
+networks:
+  iris-network:
+    name: iris-network
+    driver: bridge
+
+volumes:
+  redis-data:

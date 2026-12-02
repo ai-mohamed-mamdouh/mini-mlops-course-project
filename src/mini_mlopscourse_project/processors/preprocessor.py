@@ -1,10 +1,11 @@
 import numpy as np
+
 from mini_mlopscourse_project.config.settings import settings
-from mini_mlopscourse_project.processors.base import PipelineStep
-from mini_mlopscourse_project.schemas.iris.input_schema import InputSchema
-from mini_mlopscourse_project.core.exceptions import(
+from mini_mlopscourse_project.core.exceptions import (
     PreprocessingError,
-    )
+)
+from mini_mlopscourse_project.processors.base import PipelineStep
+from mini_mlopscourse_project.schemas.input_schema import InputSchema
 
 
 class PreprocessingStep(PipelineStep) :

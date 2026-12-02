@@ -1,13 +1,16 @@
-from fastapi import APIRouter, Request, Header
-from mini_mlopscourse_project.schemas.iris.input_schema import InputSchema
-from mini_mlopscourse_project.schemas.iris.output_schema import OutputSchema
+from fastapi import APIRouter, Request
 
+from mini_mlopscourse_project.schemas.input_schema import InputSchema
+from mini_mlopscourse_project.schemas.output_schema import OutputSchema
 
 iris_router = APIRouter(
     prefix="/predict",
     tags=["Prediction"]
 )
 
+@iris_router.get('/')
+def health():
+    return "hello Amr iam m.shady"
 
 @iris_router.post("/iris/predict")
 async def predict(

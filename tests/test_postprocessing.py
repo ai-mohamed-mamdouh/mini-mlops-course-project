@@ -1,7 +1,7 @@
 import numpy as np
-
 from mini_mlopscourse_project.processors.iris.iris_processor import IrisProcessor
-from mini_mlopscourse_project.schemas.iris.output_schema import OutputSchema
+
+from mini_mlopscourse_project.schemas.output_schema import OutputSchema
 
 
 def test_iris_postprocessing():

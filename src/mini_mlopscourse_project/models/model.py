@@ -1,6 +1,7 @@
+from mini_mlopscourse_project.core.exceptions import PredictionError
 from mini_mlopscourse_project.models.base import BaseModel
-from mini_mlopscourse_project.schemas.iris.input_schema import InputSchema
-from mini_mlopscourse_project.core.exceptions import ( PredictionError )
+from mini_mlopscourse_project.schemas.input_schema import InputSchema
+
 
 class IrisModel(BaseModel):
     """Wrapper around the trained Iris ONNX model for inference."""

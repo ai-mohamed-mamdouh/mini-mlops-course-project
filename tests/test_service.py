@@ -1,8 +1,10 @@
-from mini_mlopscourse_project.services.iris.inference_service import IrisService
-from mini_mlopscourse_project.models.factory import ModelFactory
 from mini_mlopscourse_project.processors.iris.iris_processor import IrisProcessor
-from mini_mlopscourse_project.schemas.iris.input_schema import InputSchema
-from mini_mlopscourse_project.schemas.iris.output_schema import OutputSchema
+
+from mini_mlopscourse_project.models.factory import ModelFactory
+from mini_mlopscourse_project.schemas.input_schema import InputSchema
+from mini_mlopscourse_project.schemas.output_schema import OutputSchema
+from mini_mlopscourse_project.services.inference_service import IrisService
+
 
 def test_iris_service() :
     input_data = InputSchema(features=[ [1,2,3,4] ])
