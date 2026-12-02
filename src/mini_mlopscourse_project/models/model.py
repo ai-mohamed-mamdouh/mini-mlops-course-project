@@ -4,23 +4,22 @@ from mini_mlopscourse_project.core.exceptions import PredictionError
 from mini_mlopscourse_project.schemas.input_schema import InputSchema
 
 
-class IrisModel:
-    """Wrapper around the trained Iris ONNX model for inference."""
+class ONNXModel:
+    """Generic wrapper for ONNX model inference."""
 
     def __init__(self, session: InferenceSession):
-        """Store the ONNX inference session used by the model."""
         self.session = session
+        self.input_name = session.get_inputs()[0].name
+        self.output_name = session.get_outputs()[0].name
 
     def predict(self, input_data: InputSchema):
-        """Run inference for a feature vector and return the model logits."""
         try:
-            logits = self.session.run(
-                ["output"],
-                {"input": input_data.features},
+            outputs = self.session.run(
+                [self.output_name],
+                {self.input_name: input_data.features},
             )
-            return logits[0]
+
+            return outputs[0]
 
         except Exception as e:
-            raise PredictionError(
-                "Cannot make predict"
-            ) from e
+            raise PredictionError("Prediction failed") from e
