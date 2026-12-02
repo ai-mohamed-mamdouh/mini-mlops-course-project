@@ -1,4 +1,4 @@
-.PHONY: install api train lint format test coverage check build up down 
+.PHONY: install api train lint format test locust coverage check build up down 
 
 install:
 	uv sync
@@ -17,6 +17,9 @@ format:
 
 test:
 	RUN_LIVE_MLFLOW=1 uv run pytest -v
+
+locust:
+	uv run locust --host http://localhost:8000
 
 coverage:
 	RUN_LIVE_MLFLOW=1 uv run pytest --cov --cov-report=term-missing
