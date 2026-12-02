@@ -1,7 +1,17 @@
-from pydantic import BaseModel
+from typing import Annotated
+
+from pydantic import BaseModel, Field, FiniteFloat
+
+IrisFeatures = Annotated[
+    list[FiniteFloat],
+    Field(min_length=4, max_length=4),
+]
 
 
 class InputSchema(BaseModel):
-    """Schema describing the normalized Iris feature matrix for inference."""
+    """Schema for Iris model inference input."""
 
-    features: list[list[float]]
+    features: Annotated[
+        list[IrisFeatures],
+        Field(min_length=1),
+    ]

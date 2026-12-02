@@ -12,6 +12,9 @@ class PostprocessingStep(PipelineStep):
         Convert batch logits into individual responses.
         """
         try:
+            if not np.isfinite(logits).all():
+                raise ValueError("Logits must contain finite values")
+
             exp_x = np.exp(logits - np.max(logits, axis=1, keepdims=True))
             proba = exp_x / np.sum(exp_x, axis=1, keepdims=True)
             preds = np.argmax(proba, axis=1)

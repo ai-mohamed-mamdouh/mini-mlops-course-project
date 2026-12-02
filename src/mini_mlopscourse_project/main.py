@@ -5,7 +5,7 @@ import mlflow
 from dotenv import load_dotenv
 from fastapi import FastAPI
 
-from src.mini_mlopscourse_project import (
+from mini_mlopscourse_project import (
     ModelFactory,
     Pipeline,
     PostprocessingStep,
@@ -36,12 +36,10 @@ async def lifespan(app: FastAPI):
     # app.state.redis_service = redis_service
     app.state.iris_service = iris_service
 
-    yield
-
-    # Cleanup if needed
-    model = None
-    iris_service = None
-    # app.state.redis_service = None
+    try:
+        yield
+    finally:
+        app.state.iris_service = None
 
 
 setup_logging()

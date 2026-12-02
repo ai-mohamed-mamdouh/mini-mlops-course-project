@@ -1,4 +1,4 @@
-.PHONY: install api train lint format test check build up down 
+.PHONY: install api train lint format test coverage check build up down 
 
 install:
 	uv sync
@@ -16,7 +16,10 @@ format:
 	uv run ruff format .
 
 test:
-	uv run pytest -v
+	RUN_LIVE_MLFLOW=1 uv run pytest -v
+
+coverage:
+	RUN_LIVE_MLFLOW=1 uv run pytest --cov --cov-report=term-missing
 
 check: lint format
 
