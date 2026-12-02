@@ -1,33 +1,53 @@
 from pathlib import Path
+from typing import Literal
 
-from pydantic_settings import BaseSettings
+from pydantic import field_validator
+from pydantic_settings import (
+    BaseSettings,
+    JsonConfigSettingsSource,
+    SettingsConfigDict,
+)
+
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
-    """Application settings and artifact paths used by the project."""
+    """Application configuration."""
 
-    # Project root
-    BASE_DIR: Path = Path(__file__).resolve().parents[3]
+    MODEL_SOURCE: Literal["local", "mlflow"]
 
-    # Artifacts
-    ARTIFACTS_DIR: Path = BASE_DIR / "artifacts"
+    MODEL_PATH: Path
+    MODEL_URI: str
 
-    # Iris model
-    IRIS_MODEL_PATH: Path = (
-        ARTIFACTS_DIR
-        / "iris"
-        / "iris.onnx"
-    )
-    IRIS_MEAN_PATH: Path = (
-        ARTIFACTS_DIR
-        / "iris"
-        / "mean.npy"
-    )
-    IRIS_STD_PATH: Path = (
-        ARTIFACTS_DIR
-        / "iris"
-        / "std.npy"
+    MLFLOW_TRACKING_URI: str
+
+    model_config = SettingsConfigDict(
+        json_file=BASE_DIR / "configs/settings.json",
+        env_file=BASE_DIR / ".env",
+        extra="ignore",
     )
 
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls,
+        init_settings,
+        env_settings,
+        dotenv_settings,
+        file_secret_settings,
+    ):
+        return (
+            init_settings,
+            env_settings,
+            dotenv_settings,
+            JsonConfigSettingsSource(settings_cls),
+            file_secret_settings,
+        )
 
-settings = Settings()
+    @field_validator("MODEL_PATH")
+    @classmethod
+    def resolve_path(cls, value: Path) -> Path:
+        return BASE_DIR / value
+
+
+settings = Settings()  # pyright: ignore[reportCallIssue]
