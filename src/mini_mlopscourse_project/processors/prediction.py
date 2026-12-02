@@ -1,7 +1,7 @@
 import numpy as np
 
 from mini_mlopscourse_project.models.model import IrisModel
-from mini_mlopscourse_project.processors.base import PipelineStep
+from mini_mlopscourse_project.processors.protocol import PipelineStep
 from mini_mlopscourse_project.schemas.input_schema import InputSchema
 
 

@@ -2,7 +2,7 @@ from mini_mlopscourse_project.schemas.input_schema import InputSchema
 from mini_mlopscourse_project.schemas.output_schema import OutputSchema
 
 
-class IrisPipeline : 
+class Pipeline : 
     def __init__(self, steps : list) :
         self.steps = steps
 

@@ -4,7 +4,7 @@ from mini_mlopscourse_project.config.settings import settings
 from mini_mlopscourse_project.core.exceptions import (
     PreprocessingError,
 )
-from mini_mlopscourse_project.processors.base import PipelineStep
+from mini_mlopscourse_project.processors.protocol import PipelineStep
 from mini_mlopscourse_project.schemas.input_schema import InputSchema
 
 

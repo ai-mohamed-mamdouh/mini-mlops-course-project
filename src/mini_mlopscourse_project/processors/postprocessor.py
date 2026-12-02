@@ -1,7 +1,7 @@
 import numpy as np
 
 from mini_mlopscourse_project.core.exceptions import PostprocessingError
-from mini_mlopscourse_project.processors.base import PipelineStep
+from mini_mlopscourse_project.processors.protocol import PipelineStep
 from mini_mlopscourse_project.schemas.output_schema import OutputSchema
 
 

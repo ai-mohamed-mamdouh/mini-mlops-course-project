@@ -1,9 +1,10 @@
-from abc import ABC, abstractmethod
+from abc import abstractmethod
+from typing import Protocol
 
 from pydantic import BaseModel
 
 
-class BaseModel(ABC):
+class Model(Protocol):
     """Abstract interface for all model implementations in the project."""
 
     @abstractmethod
