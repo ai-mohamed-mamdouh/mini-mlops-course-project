@@ -7,9 +7,7 @@ from mini_mlopscourse_project.schemas.output_schema import OutputSchema
 def test_iris_postprocessing():
 
     # Arrange
-    logits = np.array([
-        [1.0, 2.0, 5.0]
-    ])
+    logits = np.array([[1.0, 2.0, 5.0]])
 
     # Act
     result = IrisProcessor().post_processing(logits)

@@ -18,24 +18,14 @@ class LocalModelLoader:
 
         try:
             logger = get_logger(__name__)
-            logger.info(
-                f"Loading model from {self.model_path}"
-            )
+            logger.info(f"Loading model from {self.model_path}")
             session = ort.InferenceSession(self.model_path)
-            logger.info(
-                "Model loaded successfully"
-            )
+            logger.info("Model loaded successfully")
             return session
 
         except Exception as e:
-            logger.exception(
-                'load model failed'
-            )
-            raise ModelLoadError(
-                "Cannot load model"
-            ) from e
-        
-
+            logger.exception("load model failed")
+            raise ModelLoadError("Cannot load model") from e
 
 
 class MLflowModelLoader:
@@ -54,8 +44,7 @@ class MLflowModelLoader:
             model = mlflow.onnx.load_model(self.model_uri)
 
             session = ort.InferenceSession(
-                model.SerializeToString(),
-                providers=["CPUExecutionProvider"]
+                model.SerializeToString(), providers=["CPUExecutionProvider"]
             )
 
             logger.info("Model loaded successfully")
@@ -65,6 +54,4 @@ class MLflowModelLoader:
         except Exception as e:
             logger.exception("Model loading failed")
 
-            raise ModelLoadError(
-                "Cannot load model"
-            ) from e
+            raise ModelLoadError("Cannot load model") from e

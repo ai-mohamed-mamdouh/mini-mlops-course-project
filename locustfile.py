@@ -14,15 +14,10 @@ class APIUser(HttpUser):
                 random.uniform(0, 5),
                 random.uniform(0, 5),
                 random.uniform(0, 5),
-                random.uniform(0, 5)
+                random.uniform(0, 5),
             ]
         ]
 
-        payload = {
-            "features": features
-        }
+        payload = {"features": features}
 
-        self.client.post(
-            "/predict/iris/predict",
-            json=payload
-        )
+        self.client.post("/predict/iris/predict", json=payload)

@@ -11,17 +11,13 @@ class ModelFactory:
     """Create models based on the configured source."""
 
     @staticmethod
-    def create(source: str)-> Model:
+    def create(source: str) -> Model:
 
         if source == "local":
-            session = LocalModelLoader(
-                settings.MODEL_PATH
-            ).load_model()
+            session = LocalModelLoader(settings.MODEL_PATH).load_model()
 
         elif source == "mlflow":
-            session = MLflowModelLoader(
-                settings.MODEL_URI
-            ).load_model()
+            session = MLflowModelLoader(settings.MODEL_URI).load_model()
 
         else:
             raise ValueError(f"Unsupported model source: {source}")

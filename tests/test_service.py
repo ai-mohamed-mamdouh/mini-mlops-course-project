@@ -6,13 +6,12 @@ from mini_mlopscourse_project.schemas.output_schema import OutputSchema
 from mini_mlopscourse_project.services.inference_service import IrisService
 
 
-def test_iris_service() :
-    input_data = InputSchema(features=[ [1,2,3,4] ])
+def test_iris_service():
+    input_data = InputSchema(features=[[1, 2, 3, 4]])
 
     result = IrisService(
-        ModelFactory.create('iris'),
-        iris_processor=IrisProcessor()
-        ).run_iris_service(input_data=input_data)
+        ModelFactory.create("iris"), iris_processor=IrisProcessor()
+    ).run_iris_service(input_data=input_data)
 
     # Assert
     assert isinstance(result, OutputSchema)
@@ -24,4 +23,3 @@ def test_iris_service() :
 
     assert len(result.proba) == 1
     assert len(result.proba[0]) == 3
-    

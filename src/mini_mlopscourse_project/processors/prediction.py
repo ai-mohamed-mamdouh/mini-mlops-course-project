@@ -5,12 +5,11 @@ from mini_mlopscourse_project.processors.protocol import PipelineStep
 from mini_mlopscourse_project.schemas.input_schema import InputSchema
 
 
-class PredictionStep(PipelineStep) :
-
-    def __init__(self, model: Model) :
+class PredictionStep(PipelineStep):
+    def __init__(self, model: Model):
         self.model = model
 
-    def run(self, input_data: InputSchema) -> np.ndarray : 
+    def run(self, input_data: InputSchema) -> np.ndarray:
         logits = self.model.predict(input_data)
 
         return logits

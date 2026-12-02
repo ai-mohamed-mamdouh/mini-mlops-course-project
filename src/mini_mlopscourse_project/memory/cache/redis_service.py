@@ -10,23 +10,16 @@ class RedisService:
     def __init__(self, redis_client):
         self.redis_client = redis_client
 
-
     def _generate_key(self, features):
         """
         Generate unique key from input features.
         """
 
-        features_string = json.dumps(
-            features,
-            sort_keys=True
-        )
+        features_string = json.dumps(features, sort_keys=True)
 
-        feature_hash = hashlib.md5(
-            features_string.encode()
-        ).hexdigest()
+        feature_hash = hashlib.md5(features_string.encode()).hexdigest()
 
         return f"prediction:{feature_hash}"
-
 
     def get_prediction(self, features):
         """
@@ -42,25 +35,14 @@ class RedisService:
 
         return None
 
-
-    def save_prediction(
-        self,
-        features,
-        prediction,
-        expire: int = 3600
-    ):
+    def save_prediction(self, features, prediction, expire: int = 3600):
         """
         Save prediction result in cache.
         """
 
         key = self._generate_key(features)
 
-        self.redis_client.set(
-            key,
-            json.dumps(prediction),
-            expire
-        )
-
+        self.redis_client.set(key, json.dumps(prediction), expire)
 
     def delete_prediction(self, features):
         """

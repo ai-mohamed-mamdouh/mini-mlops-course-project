@@ -6,9 +6,7 @@ from mini_mlopscourse_project.schemas.input_schema import InputSchema
 def test_iris_preprocessing():
 
     # Arrange
-    input_data = InputSchema(
-        features=[ [1, 2, 3, 4] ]
-    )
+    input_data = InputSchema(features=[[1, 2, 3, 4]])
 
     # Act
     result = IrisProcessor().pre_processing(input_data)

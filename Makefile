@@ -1,7 +1,10 @@
-.PHONY: install train lint format test check build up down
+.PHONY: install api train lint format test check build up down 
 
 install:
 	uv sync
+
+api:
+	uv run uvicorn mini_mlopscourse_project.main:app --reload --port 8000
 
 train:
 	uv run python -m mini_mlops.main
