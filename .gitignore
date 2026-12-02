@@ -5,7 +5,9 @@ __pycache__/
 
 # C extensions
 *.so
-
+test.py
+mlartifacts
+mlflow.db
 # Distribution / packaging
 .Python
 build/

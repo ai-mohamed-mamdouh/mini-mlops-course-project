@@ -5,7 +5,7 @@ from mini_mlopscourse_project.processors.protocol import PipelineStep
 from mini_mlopscourse_project.schemas.input_schema import InputSchema
 
 
-class ModelPredictionStep(PipelineStep) :
+class PredictionStep(PipelineStep) :
 
     def __init__(self, model: Model) :
         self.model = model

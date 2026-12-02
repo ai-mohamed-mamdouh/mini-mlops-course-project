@@ -15,12 +15,12 @@ class ModelFactory:
 
         if source == "local":
             session = LocalModelLoader(
-                settings.LOCAL_MODEL_PATH
+                settings.MODEL_PATH
             ).load_model()
 
         elif source == "mlflow":
             session = MLflowModelLoader(
-                settings.MLFLOW_MODEL_URI
+                settings.MODEL_URI
             ).load_model()
 
         else:

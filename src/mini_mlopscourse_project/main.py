@@ -6,25 +6,19 @@ from fastapi import FastAPI
 from mini_mlopscourse_project.api.exception_handlers import prediction_error_handler
 from mini_mlopscourse_project.api.routes import iris_router
 from mini_mlopscourse_project.core.exceptions import PredictionError
-from mini_mlopscourse_project.core.logging import setup_logging
 from mini_mlopscourse_project.memory.cache.redis_client import RedisClient
 from mini_mlopscourse_project.memory.cache.redis_service import RedisService
-from mini_mlopscourse_project.models.factory import ModelFactory
-from mini_mlopscourse_project.processors.postprocessor import PostprocessingStep
-from mini_mlopscourse_project.processors.prediction import ModelPredictionStep
-from mini_mlopscourse_project.processors.preprocessor import PreprocessingStep
-from mini_mlopscourse_project.services.inference_service import IrisPipeline
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Load model once when application starts
-    model = ModelFactory.create("iris")
+    model = ModelFactory.create(settings.MODEL_SOURCE)
 
     iris_service = IrisPipeline(
         [
         PreprocessingStep(),
-        ModelPredictionStep(iris_model=model),
+        ModelPredictionStep(model=model),
         PostprocessingStep()
         ]
         )

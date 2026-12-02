@@ -1,7 +1,7 @@
 {
     "MODEL_SOURCE": "mlflow",
     "MODEL_PATH": "artifacts/iris/iris.onnx",
-    "MODEL_URI": "models:/iris-classifier@champion",
+    "MODEL_URI": "models:/iris_onnx@production",
     "MEAN_PATH": "artifacts/iris/mean.npy",
     "STD_PATH": "artifacts/iris/std.npy"
 }

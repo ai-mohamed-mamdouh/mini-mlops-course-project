@@ -1,6 +1,5 @@
 import numpy as np
 
-from mini_mlopscourse_project.config.settings import settings
 from mini_mlopscourse_project.core.exceptions import (
     PreprocessingError,
 )
@@ -11,8 +10,8 @@ from mini_mlopscourse_project.schemas.input_schema import InputSchema
 class PreprocessingStep(PipelineStep) :
     def __init__(self):
 
-        self.mean = np.load(settings.IRIS_MEAN_PATH)
-        self.std = np.load(settings.IRIS_STD_PATH)
+        self.mean = np.load('artifacts/iris/mean.npy')
+        self.std = np.load('artifacts/iris/std.npy')
 
 
     def run(
