@@ -1,4 +1,4 @@
 from .exception_handlers import prediction_error_handler
-from .routes import iris_router
+from .routes import cnn_router, iris_router
 
-__all__ = ["iris_router", "prediction_error_handler"]
+__all__ = ["cnn_router", "iris_router", "prediction_error_handler"]
