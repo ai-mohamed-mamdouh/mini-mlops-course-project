@@ -1,7 +1,14 @@
-.PHONY: install api train lint format test locust coverage check build up down 
+.PHONY: install mlflow api train lint format test locust coverage check build up down 
 
 install:
 	uv sync
+
+mlflow:
+	uv run mlflow server \
+		--host 127.0.0.1 \
+		--port 5000 \
+		--backend-store-uri sqlite:///mlflow.db \
+		--artifacts-destination ./mlartifacts
 
 api:
 	uv run uvicorn mini_mlopscourse_project.main:app --reload --port 8000
