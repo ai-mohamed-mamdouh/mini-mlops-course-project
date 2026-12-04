@@ -28,12 +28,9 @@ async def lifespan(app: FastAPI):
     model = ModelFactory.create(settings.MODEL_SOURCE)
 
     iris_service = Pipeline(
-        [PreprocessingStep(), PredictionStep(model=model), PostprocessingStep()]
+        [PreprocessingStep(), PredictionStep(model=model), PostprocessingStep("output")]
     )
 
-    # redis_service = RedisService( RedisClient( host=os.getenv("REDIS_HOST", "redis"), port=int( os.getenv("REDIS_PORT", 6379) )) )
-
-    # app.state.redis_service = redis_service
     app.state.iris_service = iris_service
 
     try:

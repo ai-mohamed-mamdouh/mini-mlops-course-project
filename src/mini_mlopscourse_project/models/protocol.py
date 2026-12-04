@@ -1,14 +1,15 @@
 from abc import abstractmethod
-from typing import Any, Protocol
+from typing import Protocol
 
-from mini_mlopscourse_project.schemas.input_schema import InputSchema
+import numpy as np
 
 
 class Model(Protocol):
     """Abstract interface for all model implementations in the project."""
 
     @abstractmethod
-    def predict(self, input_data: InputSchema) -> Any:
+    def predict(self, input_data: np.ndarray) -> dict[str, np.ndarray]:
+        ...
         """Run inference for a given input payload and return a model output."""
 
 

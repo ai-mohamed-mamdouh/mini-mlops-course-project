@@ -6,23 +6,38 @@ from mini_mlopscourse_project.schemas.output_schema import OutputSchema
 
 
 class PostprocessingStep(PipelineStep):
-    @staticmethod
-    def run(logits: np.ndarray) -> list[OutputSchema]:
-        """
-        Convert batch logits into individual responses.
-        """
+    """Convert classification logits into prediction responses."""
+
+    def __init__(self, output_name: str):
+        self.output_name = output_name
+
+    def run(self, input_data: dict[str, np.ndarray]) -> list[OutputSchema]:
         try:
+            logits = input_data[self.output_name]
+
+            if logits.ndim != 2 or logits.shape[1] == 0:
+                raise ValueError("Expected logits with shape (batch_size, num_classes)")
+
             if not np.isfinite(logits).all():
                 raise ValueError("Logits must contain finite values")
 
             exp_x = np.exp(logits - np.max(logits, axis=1, keepdims=True))
+
             proba = exp_x / np.sum(exp_x, axis=1, keepdims=True)
+
             preds = np.argmax(proba, axis=1)
 
             results = []
-            for pred, prob in zip(preds, proba):
-                results.append(OutputSchema(preds=[int(pred)], proba=[prob.tolist()]))
+
+            for pred, prob in zip(preds, proba, strict=True):
+                results.append(
+                    OutputSchema(
+                        preds=[int(pred)],
+                        proba=[prob.tolist()],
+                    )
+                )
+
             return results
 
         except Exception as e:
-            raise PostprocessingError("Cannot make PostProcessing") from e
+            raise PostprocessingError("Classification postprocessing failed") from e
