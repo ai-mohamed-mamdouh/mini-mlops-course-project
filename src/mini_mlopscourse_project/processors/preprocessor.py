@@ -5,7 +5,7 @@ from mini_mlopscourse_project.processors.protocol import PipelineStep
 from mini_mlopscourse_project.schemas.input_schema import InputSchema
 
 
-class PreprocessingStep(PipelineStep):
+class IrisPreprocessingStep(PipelineStep):
     """Normalize Iris features using training statistics."""
 
     def __init__(self):

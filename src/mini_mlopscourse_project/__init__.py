@@ -4,19 +4,19 @@ from .config import settings
 from .core.exceptions import PredictionError
 from .core.logging import setup_logging
 from .models import ModelFactory
-from .processors import PostprocessingStep, PredictionStep, PreprocessingStep
+from .processors import IrisPostprocessingStep, IrisPreprocessingStep, PredictionStep
 from .schemas import InputSchema, OutputSchema
 from .services import Pipeline
 
 __all__ = [
     "InputSchema",
+    "IrisPostprocessingStep",
+    "IrisPreprocessingStep",
     "ModelFactory",
     "OutputSchema",
     "Pipeline",
-    "PostprocessingStep",
     "PredictionError",
     "PredictionStep",
-    "PreprocessingStep",
     "iris_router",
     "prediction_error_handler",
     "settings",

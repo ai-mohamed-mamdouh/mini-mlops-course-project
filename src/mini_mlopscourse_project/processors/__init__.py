@@ -1,5 +1,5 @@
-from .postprocessor import PostprocessingStep
+from .postprocessor import IrisPostprocessingStep
 from .prediction import PredictionStep
-from .preprocessor import PreprocessingStep
+from .preprocessor import IrisPreprocessingStep
 
-__all__ = ["PostprocessingStep", "PredictionStep", "PreprocessingStep"]
+__all__ = ["IrisPostprocessingStep", "IrisPreprocessingStep", "PredictionStep"]

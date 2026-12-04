@@ -6,12 +6,12 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 
 from mini_mlopscourse_project import (
+    IrisPostprocessingStep,
+    IrisPreprocessingStep,
     ModelFactory,
     Pipeline,
-    PostprocessingStep,
     PredictionError,
     PredictionStep,
-    PreprocessingStep,
     iris_router,
     prediction_error_handler,
     settings,
@@ -28,7 +28,11 @@ async def lifespan(app: FastAPI):
     model = ModelFactory.create(settings.MODEL_SOURCE)
 
     iris_service = Pipeline(
-        [PreprocessingStep(), PredictionStep(model=model), PostprocessingStep("output")]
+        [
+            IrisPreprocessingStep(),
+            PredictionStep(model=model),
+            IrisPostprocessingStep("output"),
+        ]
     )
 
     app.state.iris_service = iris_service

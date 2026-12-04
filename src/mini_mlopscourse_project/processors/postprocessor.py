@@ -5,7 +5,7 @@ from mini_mlopscourse_project.processors.protocol import PipelineStep
 from mini_mlopscourse_project.schemas.output_schema import OutputSchema
 
 
-class PostprocessingStep(PipelineStep):
+class IrisPostprocessingStep(PipelineStep):
     """Convert classification logits into prediction responses."""
 
     def __init__(self, output_name: str):
