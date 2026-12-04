@@ -14,10 +14,12 @@ BASE_DIR = Path(__file__).resolve().parents[3]
 class Settings(BaseSettings):
     """Application configuration."""
 
-    MODEL_SOURCE: Literal["local", "mlflow"]
+    MODEL_NAME: Literal["local", "iris", "yolo", "cnn"]
 
     MODEL_PATH: Path
-    MODEL_URI: str
+    IRIS_MODEL_URI: str
+    YOLO_MODEL_URI: str
+    CNN_MODEL_URI: str
 
     MLFLOW_TRACKING_URI: str
 

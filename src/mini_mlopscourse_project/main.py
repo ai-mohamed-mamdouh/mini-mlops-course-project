@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI):
     mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI"))
 
     # Load model once when application starts
-    model = ModelFactory.create(settings.MODEL_SOURCE)
+    model = ModelFactory.create(settings.MODEL_NAME)
 
     iris_service = Pipeline(
         [

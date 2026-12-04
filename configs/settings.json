@@ -1,7 +1,9 @@
 {
-    "MODEL_SOURCE": "mlflow",
+    "MODEL_NAME": "iris",
     "MODEL_PATH": "artifacts/iris/iris.onnx",
-    "MODEL_URI": "models:/iris_onnx@production",
+    "IRIS_MODEL_URI": "models:/iris_onnx@production",
+    "YOLO_MODEL_URI": "models:/yolo_onnx@production",
+    "CNN_MODEL_URI": "models:/cnn_onnx@production",
     "MEAN_PATH": "artifacts/iris/mean.npy",
     "STD_PATH": "artifacts/iris/std.npy"
 }

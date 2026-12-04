@@ -16,8 +16,10 @@ class ModelFactory:
         if source == "local":
             session = LocalModelLoader(settings.MODEL_PATH).load_model()
 
-        elif source == "mlflow":
-            session = MLflowModelLoader(settings.MODEL_URI).load_model()
+        elif source == "iris" or source == "yolo" or source == "cnn":
+            session = MLflowModelLoader(
+                getattr(settings, f"{source.upper()}_MODEL_URI")
+            ).load_model()
 
         else:
             raise ValueError(f"Unsupported model source: {source}")
