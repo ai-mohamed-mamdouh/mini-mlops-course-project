@@ -14,12 +14,18 @@ BASE_DIR = Path(__file__).resolve().parents[3]
 class Settings(BaseSettings):
     """Application configuration."""
 
+    MODEL_PATH: Path
+
     MODEL_NAME: Literal["local", "iris", "yolo", "cnn"]
 
-    MODEL_PATH: Path
     IRIS_MODEL_URI: str
+
     YOLO_MODEL_URI: str
+
     CNN_MODEL_URI: str
+    CNN_CLASS_NAMES: list[str]
+    CNN_OUTPUT_NAME: str
+    CNN_CONFIDENCE_THRESHOLD: float = 0.5
 
     MLFLOW_TRACKING_URI: str
 

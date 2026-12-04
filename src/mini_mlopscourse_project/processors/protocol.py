@@ -1,8 +1,7 @@
-from abc import abstractmethod
 from typing import Protocol
 
 
-class PipelineStep(Protocol):
-    @abstractmethod
-    def run(self, data):
-        pass
+class PipelineStep[InputT, OutputT](Protocol):
+    """Protocol for pipeline processing steps."""
+
+    def run(self, input_data: InputT) -> OutputT: ...

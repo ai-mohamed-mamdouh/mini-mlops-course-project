@@ -1,15 +1,18 @@
-from mini_mlopscourse_project.schemas.input_schema import InputSchema
-from mini_mlopscourse_project.schemas.output_schema import OutputSchema
+from typing import Any, cast
+
+from mini_mlopscourse_project.processors.protocol import PipelineStep
 
 
-class Pipeline:
-    def __init__(self, steps: list):
+class Pipeline[InputT, OutputT]:
+    """Execute a sequence of processing steps."""
+
+    def __init__(self, steps: list[PipelineStep[Any, Any]]):
         self.steps = steps
 
-    def run(self, input_data: InputSchema) -> list[OutputSchema]:
+    def run(self, input_data: InputT) -> OutputT:
+        data: Any = input_data
 
-        data = input_data
         for step in self.steps:
             data = step.run(data)
 
-        return data
+        return cast(OutputT, data)

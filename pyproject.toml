@@ -3,7 +3,7 @@ name = "mini-mlopscourse-project"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "anyio>=4.15.1",
     "fastapi>=0.141.1",
@@ -16,6 +16,8 @@ dependencies = [
     "pylance>=11.0.0",
     "redis>=8.1.0",
     "starlette>=1.6.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
     "uvicorn>=0.53.0",
 ]
 
@@ -41,3 +43,12 @@ dev = [
 filterwarnings = [
     "ignore:The anyio.abc.BlockingPortal alias is deprecated:DeprecationWarning"
 ]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

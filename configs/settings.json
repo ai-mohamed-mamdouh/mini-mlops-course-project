@@ -3,7 +3,10 @@
     "MODEL_PATH": "artifacts/iris/iris.onnx",
     "IRIS_MODEL_URI": "models:/iris_onnx@production",
     "YOLO_MODEL_URI": "models:/yolo_onnx@production",
-    "CNN_MODEL_URI": "models:/cnn_onnx@production",
+    "CNN_MODEL_URI": "models:/cnn@production",
     "MEAN_PATH": "artifacts/iris/mean.npy",
-    "STD_PATH": "artifacts/iris/std.npy"
+    "STD_PATH": "artifacts/iris/std.npy",
+    "CNN_CLASS_NAMES": ["cardboard", "glass", "metal", "paper", "plastic"],
+    "CNN_OUTPUT_NAME": "logits",
+    "CNN_CONFIDENCE_THRESHOLD": 0.5
 }
